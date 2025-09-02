@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normativa Legal y Servicios Públicos en Bolivia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0047AB 0%, #1E90FF 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .slides-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .slide {
+            padding: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-number {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            color: #0047AB;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .slide-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .slide-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .key-points {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #0047AB;
+        }
+
+        .key-points li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: #0047AB;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,71,171,0.3);
+        }
+
+        .nav-btn:hover {
+            background: #1E90FF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,71,171,0.4);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: #0047AB;
+            transform: scale(1.2);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+           
+            .slide {
+                padding: 30px 20px;
+            }
+           
+            .slide-title {
+                font-size: 1.8rem;
+            }
+           
+            .slide-content {
+                font-size: 1rem;
+            }
+           
+            .slide-image {
+                height: 200px;
+            }
+           
+            .nav-btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+           
+            .slide-title {
+                font-size: 1.5rem;
+            }
+           
+            .slide-content {
+                font-size: 0.95rem;
+            }
+           
+            .slide-image {
+                height: 180px;
+            }
+           
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+           
+            .key-points {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Normativa Legal y Servicios Públicos</h1>
+            <p>Cuatro puntos clave del sistema boliviano</p>
+        </div>
+
+        <div class="slides-container">
+            <!-- Slide 1 -->
+            <div class="slide active" id="slide1">
+                <div class="slide-number">1/4</div>
+                <h2 class="slide-title">Constitucionalización de los Derechos y Normativa Legal</h2>
+               
+                <div class="slide-image">
+                    <img src="https://tarija-tdj.organojudicial.gob.bo/Recursos/Leyes/cpe.jpg" alt="Constitución Política de Bolivia abierta mostrando artículos sobre derechos fundamentales con bandera boliviana de fondo" />
+                </div>
+               
+                <div class="slide-content">
+                    <p>La Constitución Política del Estado (CPE) de 2009 representa un hito fundamental en el reconocimiento y protección de derechos en Bolivia, estableciendo un marco legal robusto para la igualdad y la justicia social.</p>
+                   
+                    <div class="key-points">
+                        <ul>
+                            <li><strong>20+ artículos constitucionales</strong> dedicados específicamente a derechos de mujeres y grupos vulnerables</li>
+                            <li><strong>Ley 348</strong> garantiza una vida libre de violencia para las mujeres</li>
+                            <li><strong>Ley 243</strong> protege contra el acoso y violencia política</li>
+                            <li><strong>Ley 181</strong> reconoce y protege los derechos de las trabajadoras del hogar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" id="slide2">
+                <div class="slide-number">2/4</div>
+                <h2 class="slide-title">Servicios Públicos con Enfoque Social</h2>
+               
+                <div class="slide-image">
+                    <img src="https://www.celag.org/wp-content/uploads/2018/11/portada-bolivia-1.jpg" alt="Centro de salud moderno en zona rural boliviana atendiendo a comunidad indígena con médicos y pacientes interactuando" />
+                </div>
+               
+                <div class="slide-content">
+                    <p>El Estado Plurinacional implementa políticas públicas integrales que garantizan el acceso universal a servicios básicos, con especial atención a las poblaciones históricamente marginadas.</p>
+                   
+                    <div class="key-points">
+                        <ul>
+                            <li><strong>Acceso universal</strong> a salud, educación, agua potable y energía eléctrica</li>
+                            <li><strong>Programas sociales</strong> como Bono Juancito Pinto y Bono Juana Azurduy</li>
+                            <li><strong>Ley de Educación Avelino Sinani</strong> promueve educación descolonizadora</li>
+                            <li><strong>Enfoque prioritario</strong> en zonas rurales y comunidades indígenas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" id="slide3">
+                <div class="slide-number">3/4</div>
+                <h2 class="slide-title">Participación Política y Control Social</h2>
+               
+                <div class="slide-image">
+                    <img src="https://cipca.org.bo/images/news/es/b_3638_transversalizar-la-participacion-y-el-control-social-es-una-tarea-pendiente-de-los-gobiernos-municipales-y-departamentales-1.jpg" alt="Asamblea comunitaria indígena en Bolivia con participación mixta de hombres y mujeres discutiendo temas de desarrollo local" />
+                </div>
+               
+                <div class="slide-content">
+                    <p>Bolivia ha establecido mecanismos innovadores de participación ciudadana que fortalecen la democracia y garantizan el control social sobre la gestión pública.</p>
+                   
+                    <div class="key-points">
+                        <ul>
+                            <li><strong>Paridad y alternancia</strong> de género en candidaturas políticas</li>
+                            <li><strong>Ley del Órgano Electoral Plurinacional</strong> garantiza procesos inclusivos</li>
+                            <li><strong>Participación activa</strong> de organizaciones sociales en formulación de políticas</li>
+                            <li><strong>Mecanismos de control social</strong> para transparencia en gestión pública</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" id="slide4">
+                <div class="slide-number">4/4</div>
+                <h2 class="slide-title">Presupuesto y Financiamiento para la Igualdad</h2>
+               
+                <div class="slide-image">
+                    <img src="https://lac.unwomen.org/sites/default/files/video_thumbnails/sr0hg_10NBM.jpg?t=1685562547" alt="Gráficos y documentos presupuestarios mostrando asignación de recursos para programas sociales con enfoque de género en Bolivia" />
+                </div>
+               
+                <div class="slide-content">
+                    <p>La planificación presupuestaria con enfoque de género y la asignación específica de recursos son clave para la implementación efectiva de las políticas de igualdad.</p>
+                   
+                    <div class="key-points">
+                        <ul>
+                            <li><strong>1.3% del PGE</strong> destinado específicamente a políticas de igualdad</li>
+                            <li><strong>Ley Marco de Autonomías</strong> incluye categorías de género en presupuestos</li>
+                            <li><strong>Costeo de Género</strong> como herramienta de planificación y monitoreo</li>
+                            <li><strong>Asignación obligatoria</strong> de recursos para implementación de Ley 348</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" disabled>Anterior</button>
+            <button class="nav-btn" id="next-btn">Siguiente</button>
+        </div>
+
+        <div class="dots">
+            <div class="dot active" data-slide="0"></div>
+            <div class="dot" data-slide="1"></div>
+            <div class="dot" data-slide="2"></div>
+            <div class="dot" data-slide="3"></div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 - Presentación sobre Normativa Legal y Servicios Públicos en Bolivia</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSlide = 0;
+
+            // Función para actualizar la presentación
+            function updateSlide() {
+                // Ocultar todas las slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+               
+                // Mostrar slide actual
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+               
+                // Actualizar botones de navegación
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+               
+                // Actualizar número de slide
+                document.querySelectorAll('.slide-number').forEach((el, index) => {
+                    if (index === currentSlide) {
+                        el.textContent = `${currentSlide + 1}/${slides.length}`;
+                    }
+                });
+            }
+
+            // Event listeners para botones
+            nextBtn.addEventListener('click', function() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+
+            prevBtn.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+
+            // Event listeners para dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    currentSlide = index;
+                    updateSlide();
+                });
+            });
+
+            // Navegación con teclado
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+
+            // Swipe para móviles
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            document.querySelector('.slides-container').addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            document.querySelector('.slides-container').addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+               
+                if (touchEndX < touchStartX - swipeThreshold) {
+                    // Swipe izquierda - siguiente slide
+                    if (currentSlide < slides.length - 1) {
+                        currentSlide++;
+                        updateSlide();
+                    }
+                } else if (touchEndX > touchStartX + swipeThreshold) {
+                    // Swipe derecha - slide anterior
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        updateSlide();
+                    }
+                }
+            }
+
+            // Inicializar presentación
+            updateSlide();
+        });
+    </script>
+</body>
+</html>
+
